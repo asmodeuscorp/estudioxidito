@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Fiesta de Cumpleaños de Sarahí!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        autumn: {
+                            orange: '#E86A33',
+                            amber: '#F29339',
+                            yellow: '#F7C04A',
+                            warm: '#FAF0CA',
+                            brown: '#795234',
+                            darkbrown: '#4A3222',
+                            sage: '#859F3D',
+                            cream: '#FFFBEB'
+                        }
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(3deg)' },
+                        },
+                        bounceSlow: {
+                            '0%, 100%': { transform: 'translateY(-5%)' },
+                            '50%': { transform: 'translateY(0)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-5deg)' },
+                            '50%': { transform: 'rotate(5deg)' },
+                        }
+                    },
+                    animation: {
+                        float: 'float 4s ease-in-out infinite',
+                        'bounce-slow': 'bounceSlow 2s ease-in-out infinite',
+                        wiggle: 'wiggle 1.5s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #FAF0CA;
+            overflow-x: hidden;
+        }
+
+        .font-fredoka {
+            font-family: 'Fredoka', cursive;
+        }
+
+        /* Gingham Picnic Background Pattern */
+        .picnic-bg {
+            background-color: #ffffff;
+            background-image: 
+                linear-gradient(90deg, rgba(232, 106, 51, 0.15) 50%, transparent 50%),
+                linear-gradient(rgba(232, 106, 51, 0.15) 50%, transparent 50%);
+            background-size: 40px 40px;
+        }
+
+        /* Falling leaves animation canvas */
+        #leaf-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF0CA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E86A33;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative text-autumn-darkbrown flex flex-col items-center justify-between pb-12">
+
+    <!-- Canvas para hojas cayendo -->
+    <canvas id="leaf-canvas"></canvas>
+
+    <!-- Decoraciones flotantes en esquinas superiores (pantallas grandes) -->
+    <div class="hidden md:block fixed top-4 left-4 z-20 animate-float">
+        <svg width="80" height="80" viewBox="0 0 100 100">
+            <!-- Osito flotante borgoña/café -->
+            <circle cx="50" cy="55" r="30" fill="#8B5E3C"/>
+            <circle cx="30" cy="30" r="14" fill="#8B5E3C"/>
+            <circle cx="70" cy="30" r="14" fill="#8B5E3C"/>
+            <circle cx="30" cy="30" r="8" fill="#DDB892"/>
+            <circle cx="70" cy="30" r="8" fill="#DDB892"/>
+            <ellipse cx="50" cy="62" rx="14" ry="10" fill="#DDB892"/>
+            <ellipse cx="50" cy="58" rx="5" ry="3" fill="#4A3222"/>
+            <circle cx="40" cy="48" r="3" fill="#4A3222"/>
+            <circle cx="60" cy="48" r="3" fill="#4A3222"/>
+            <!-- Hojita en la cabeza -->
+            <path d="M 50,22 Q 60,10 50,0 Q 40,10 50,22" fill="#859F3D"/>
+        </svg>
+    </div>
+    
+    <div class="hidden md:block fixed top-4 right-4 z-20 animate-float" style="animation-delay: 1.5s;">
+        <i class="fa-solid fa-basket-shopping text-5xl text-autumn-amber transform -rotate-12"></i>
+    </div>
+
+    <!-- Banner Superior Decorativo -->
+    <header class="w-full text-center pt-8 pb-4 px-4 relative z-20">
+        <div class="inline-flex items-center gap-2 bg-autumn-amber/20 backdrop-blur-md px-6 py-2 rounded-full border-2 border-autumn-amber/40 shadow-sm animate-bounce-slow">
+            <span class="text-xl">🍁</span>
+            <span class="font-bold text-autumn-darkbrown tracking-wide uppercase text-sm md:text-base">¡Estás Invitada a un Pícnic Especial!</span>
+            <span class="text-xl">🍂</span>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal / Carta de Invitación -->
+    <main class="w-full max-w-2xl px-4 z-20 my-auto">
+        <div class="bg-autumn-cream rounded-3xl border-4 border-autumn-amber shadow-2xl overflow-hidden relative">
+            
+            <!-- Encabezado Estilo Picnic Top -->
+            <div class="picnic-bg py-8 px-6 text-center border-b-4 border-autumn-amber relative">
+                <!-- Sol / Hoja decorativa -->
+                <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-autumn-amber text-white p-3 rounded-full shadow-lg">
+                    <i class="fa-solid fa-cloud-sun text-3xl"></i>
+                </div>
+
+                <div class="mt-4">
+                    <span class="text-autumn-orange font-bold text-lg md:text-xl tracking-wider uppercase">Celebración de Otoño</span>
+                    <h1 class="font-fredoka text-5xl md:text-6xl text-autumn-orange font-extrabold my-2 drop-shadow-md">
+                        SARAHÍ
+                    </h1>
+                    <p class="text-autumn-brown font-semibold text-xl md:text-2xl italic">
+                        ¡Acompáñanos a un pícnic con ositos kawaii! 🧸✨
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cuerpo de la Invitación -->
+            <div class="p-6 md:p-8 space-y-8">
+
+                <!-- Ilustración Ositos Kawaii Peludos SVGs idénticos en color marrón más claro -->
+                <div class="flex justify-center items-center gap-2 md:gap-4 py-2">
+                    <!-- SVG Osito Kawaii Peludo 1 (Marrón Claro / Miel) -->
+                    <div class="animate-wiggle">
+                        <svg width="120" height="120" viewBox="0 0 120 120">
+                            <defs>
+                                <filter id="fluffy" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" result="noise"/>
+                                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+                                </filter>
+                            </defs>
+                            <!-- Oreja Izquierda -->
+                            <circle cx="30" cy="32" r="17" fill="#A86B32" filter="url(#fluffy)"/>
+                            <circle cx="30" cy="32" r="10" fill="#FFE5D9"/>
+                            <!-- Florcita/Broche en la oreja izquierda -->
+                            <circle cx="24" cy="24" r="5" fill="#F7C04A"/>
+                            <circle cx="24" cy="24" r="2" fill="#E86A33"/>
+                            <!-- Oreja Derecha -->
+                            <circle cx="90" cy="32" r="17" fill="#A86B32" filter="url(#fluffy)"/>
+                            <circle cx="90" cy="32" r="10" fill="#FFE5D9"/>
+                            <!-- Cabeza Redonda Peluda -->
+                            <circle cx="60" cy="62" r="42" fill="#A86B32" filter="url(#fluffy)"/>
+                            <!-- Patitas Afelpadas Asomándose -->
+                            <circle cx="34" cy="88" r="14" fill="#8C5320" filter="url(#fluffy)"/>
+                            <circle cx="86" cy="88" r="14" fill="#8C5320" filter="url(#fluffy)"/>
+                            <!-- Hocico Crema Grande -->
+                            <ellipse cx="60" cy="68" rx="18" ry="14" fill="#FFFBEB"/>
+                            <ellipse cx="60" cy="61" rx="6.5" ry="4.5" fill="#3D1E0B"/>
+                            <!-- Ojos Felices de Arco -->
+                            <path d="M 40,54 Q 48,46 56,54" stroke="#3D1E0B" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M 64,54 Q 72,46 80,54" stroke="#3D1E0B" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <!-- Cachetitos Rosados Grandes -->
+                            <circle cx="36" cy="65" r="8" fill="#FF7B7B" opacity="0.85"/>
+                            <circle cx="84" cy="65" r="8" fill="#FF7B7B" opacity="0.85"/>
+                        </svg>
+                    </div>
+
+                    <!-- Canasta Pícnic Central -->
+                    <div class="text-center shrink-0">
+                        <div class="bg-autumn-warm p-4 rounded-full border-2 border-dashed border-autumn-amber shadow-inner">
+                            <i class="fa-solid fa-basket-shopping text-4xl text-autumn-orange"></i>
+                        </div>
+                    </div>
+
+                    <!-- SVG Osito Kawaii Peludo 2 (Mismo Marrón Claro) -->
+                    <div class="animate-wiggle" style="animation-delay: 0.75s;">
+                        <svg width="120" height="120" viewBox="0 0 120 120">
+                            <!-- Oreja Izquierda -->
+                            <circle cx="30" cy="32" r="17" fill="#A86B32" filter="url(#fluffy)"/>
+                            <circle cx="30" cy="32" r="10" fill="#FFE5D9"/>
+                            <!-- Oreja Derecha -->
+                            <circle cx="90" cy="32" r="17" fill="#A86B32" filter="url(#fluffy)"/>
+                            <circle cx="90" cy="32" r="10" fill="#FFE5D9"/>
+                            <!-- Hojita de otoño en la oreja -->
+                            <path d="M 90,16 Q 98,6 90,-2 Q 82,6 90,16" fill="#E86A33"/>
+                            <!-- Cabeza Redonda Peluda -->
+                            <circle cx="60" cy="62" r="42" fill="#A86B32" filter="url(#fluffy)"/>
+                            <!-- Patitas Afelpadas Asomándose -->
+                            <circle cx="34" cy="88" r="14" fill="#8C5320" filter="url(#fluffy)"/>
+                            <circle cx="86" cy="88" r="14" fill="#8C5320" filter="url(#fluffy)"/>
+                            <!-- Hocico Crema Grande -->
+                            <ellipse cx="60" cy="68" rx="18" ry="14" fill="#FFFBEB"/>
+                            <ellipse cx="60" cy="61" rx="6.5" ry="4.5" fill="#3D1E0B"/>
+                            <!-- Ojos Felices de Arco -->
+                            <path d="M 40,54 Q 48,46 56,54" stroke="#3D1E0B" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M 64,54 Q 72,46 80,54" stroke="#3D1E0B" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <!-- Cachetitos Rosados Grandes -->
+                            <circle cx="36" cy="65" r="8" fill="#FF7B7B" opacity="0.85"/>
+                            <circle cx="84" cy="65" r="8" fill="#FF7B7B" opacity="0.85"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Bloque de Detalle de Fecha y Hora -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Tarjeta Fecha -->
+                    <div class="bg-white p-4 rounded-2xl border-2 border-autumn-amber/30 shadow-md flex items-center gap-4">
+                        <div class="bg-autumn-orange/10 p-3 rounded-xl text-autumn-orange text-2xl">
+                            <i class="fa-regular fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-500 uppercase font-bold">Fecha</span>
+                            <p class="font-fredoka text-lg text-autumn-darkbrown">Viernes, 4 de Diciembre</p>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Horario -->
+                    <div class="bg-white p-4 rounded-2xl border-2 border-autumn-amber/30 shadow-md flex items-center gap-4">
+                        <div class="bg-autumn-orange/10 p-3 rounded-xl text-autumn-orange text-2xl">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-500 uppercase font-bold">Horario de la Fiesta</span>
+                            <p class="font-fredoka text-lg text-autumn-darkbrown">2:30 PM – 7:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NOTA IMPORTANTE PARA PADRES -->
+                <div class="bg-gradient-to-r from-autumn-amber/20 to-autumn-orange/20 border-2 border-autumn-orange/40 p-5 rounded-2xl shadow-sm relative overflow-hidden">
+                    <div class="flex items-start gap-3">
+                        <div class="text-2xl text-autumn-orange mt-1">
+                            <i class="fa-solid fa-van-shuttle"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-fredoka text-autumn-orange font-bold text-lg">
+                                📌 Nota Importante de Logística:
+                            </h3>
+                            <p class="text-autumn-darkbrown text-sm md:text-base leading-relaxed">
+                                <strong>Nosotros recogemos a las chicas directamente en la escuela a las 2:30 PM</strong> y por la tarde las llevamos sanas y salvas de regreso a sus casas al finalizar la fiesta (7:00 PM).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temporizador Cuenta Regresiva -->
+                <div class="bg-autumn-warm p-5 rounded-2xl border-2 border-autumn-amber/40 text-center space-y-3">
+                    <h4 class="font-fredoka text-autumn-brown text-sm uppercase tracking-widest font-bold">
+                        ⏳ Cuenta regresiva para el pícnic
+                    </h4>
+                    <div class="flex justify-center gap-3 md:gap-6" id="countdown">
+                        <div class="bg-white px-3 py-2 rounded-xl shadow-sm border border-autumn-amber/30 min-w-[60px]">
+                            <span id="days" class="font-fredoka text-2xl md:text-3xl text-autumn-orange block">00</span>
+                            <span class="text-[10px] uppercase font-bold text-gray-500">Días</span>
+                        </div>
+                        <div class="bg-white px-3 py-2 rounded-xl shadow-sm border border-autumn-amber/30 min-w-[60px]">
+                            <span id="hours" class="font-fredoka text-2xl md:text-3xl text-autumn-orange block">00</span>
+                            <span class="text-[10px] uppercase font-bold text-gray-500">Horas</span>
+                        </div>
+                        <div class="bg-white px-3 py-2 rounded-xl shadow-sm border border-autumn-amber/30 min-w-[60px]">
+                            <span id="minutes" class="font-fredoka text-2xl md:text-3xl text-autumn-orange block">00</span>
+                            <span class="text-[10px] uppercase font-bold text-gray-500">Min</span>
+                        </div>
+                        <div class="bg-white px-3 py-2 rounded-xl shadow-sm border border-autumn-amber/30 min-w-[60px]">
+                            <span id="seconds" class="font-fredoka text-2xl md:text-3xl text-autumn-orange block">00</span>
+                            <span class="text-[10px] uppercase font-bold text-gray-500">Seg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón Acción Confirmación por WhatsApp -->
+                <div class="text-center pt-2">
+                    <button onclick="openModal()" class="w-full md:w-auto bg-autumn-sage hover:bg-emerald-600 text-white font-fredoka text-xl px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-3 mx-auto border-2 border-white">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>¡Confirmar Asistencia por WhatsApp!</span>
+                    </button>
+                    <p class="text-xs text-autumn-brown/70 mt-2">Por favor confirma antes del 1 de Diciembre 🍂</p>
+                </div>
+
+            </div>
+
+            <!-- Footer Encantador -->
+            <div class="picnic-bg py-4 px-6 text-center border-t-2 border-autumn-amber/40">
+                <p class="text-xs font-semibold text-autumn-brown">
+                    ¡Te esperamos con muchas sorpresas, bocadillos y diversión! 🧺🥪🍁
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal de Confirmación para enviar por WhatsApp -->
+    <div id="rsvpModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border-4 border-autumn-amber space-y-4 relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center">
+                <div class="w-12 h-12 bg-autumn-sage/20 text-autumn-sage rounded-full flex items-center justify-center mx-auto mb-2 text-2xl">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <h3 class="font-fredoka text-2xl text-autumn-darkbrown">Confirmar Asistencia</h3>
+                <p class="text-xs text-gray-500">Se enviará un mensaje directo al 722 300 1749</p>
+            </div>
+
+            <form id="whatsappForm" onsubmit="sendWhatsApp(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-autumn-darkbrown mb-1">Nombre de la invitada:</label>
+                    <input type="text" id="guestName" required placeholder="Ej. Camila" class="w-full px-4 py-2 border-2 border-autumn-amber/40 rounded-xl focus:outline-none focus:border-autumn-orange text-autumn-darkbrown">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-autumn-darkbrown mb-1">Dirección para llevarla al finalizar (7:00 PM):</label>
+                    <input type="text" id="guestAddress" required placeholder="Ej. Calle Los Olivos #123" class="w-full px-4 py-2 border-2 border-autumn-amber/40 rounded-xl focus:outline-none focus:border-autumn-orange text-autumn-darkbrown">
+                </div>
+                <button type="submit" class="w-full bg-autumn-sage hover:bg-emerald-600 text-white font-fredoka py-3 rounded-xl shadow transition text-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Enviar a WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts para Efectos, Cuenta Regresiva y WhatsApp -->
+    <script>
+        // Animación de Hojas Cayendo en Canvas
+        const canvas = document.getElementById('leaf-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const leaves = [];
+        const leafColors = ['#E86A33', '#F29339', '#F7C04A', '#859F3D', '#795234'];
+
+        for (let i = 0; i < 25; i++) {
+            leaves.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 12 + 10,
+                speedY: Math.random() * 1.5 + 0.8,
+                speedX: Math.random() * 1 - 0.5,
+                rotation: Math.random() * 360,
+                rotSpeed: (Math.random() - 0.5) * 2,
+                color: leafColors[Math.floor(Math.random() * leafColors.length)]
+            });
+        }
+
+        function drawLeaf(x, y, size, rotation, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate((rotation * Math.PI) / 180);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(0, -size);
+            ctx.quadraticCurveTo(size, -size / 2, size / 2, size);
+            ctx.quadraticCurveTo(0, size / 2, -size / 2, size);
+            ctx.quadraticCurveTo(-size, -size / 2, 0, -size);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animateLeaves() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            leaves.forEach(leaf => {
+                leaf.y += leaf.speedY;
+                leaf.x += Math.sin(leaf.y * 0.02) + leaf.speedX;
+                leaf.rotation += leaf.rotSpeed;
+
+                if (leaf.y > canvas.height + 20) {
+                    leaf.y = -20;
+                    leaf.x = Math.random() * canvas.width;
+                }
+                drawLeaf(leaf.x, leaf.y, leaf.size, leaf.rotation, leaf.color);
+            });
+            requestAnimationFrame(animateLeaves);
+        }
+        animateLeaves();
+
+        // Cuenta Regresiva (4 de Diciembre)
+        function updateCountdown() {
+            const partyDate = new Date('December 4, 2026 14:30:00').getTime();
+            const now = new Date().getTime();
+            const difference = partyDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = String(days).padStart(2, '0');
+                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById('countdown').innerHTML = "<p class='font-fredoka text-autumn-orange text-xl'>¡Hoy es el día del pícnic! 🎉</p>";
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Modal y Envío por WhatsApp
+        function openModal() {
+            document.getElementById('rsvpModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('rsvpModal').classList.add('hidden');
+        }
+
+        function sendWhatsApp(event) {
+            event.preventDefault();
+            const name = document.getElementById('guestName').value.trim();
+            const address = document.getElementById('guestAddress').value.trim();
+            const phoneNumber = "527223001749";
+
+            const message = `¡Hola! Confirmamos la asistencia de *${name}* para la Fiesta Pícnic de Sarahí el viernes 4 de Diciembre.\n\n` +
+                            `📍 Dirección para llevarla a las 7:00 PM: *${address}*\n\n` +
+                            `¡Nos vemos pronto! 🧸🍁`;
+
+            // Efecto Confeti
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            setTimeout(() => {
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+                closeModal();
+            }, 500);
+        }
+    </script>
+</body>
+</html>
