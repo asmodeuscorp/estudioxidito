@@ -242,50 +242,12 @@
         <!-- SECCIÓN DE ENLACES PRINCIPALES -->
         <section class="w-full space-y-3.5">
 
-            <!-- 1. ENLACE DESTACADO: Guía Gratis 5x5 para tu descanso (Link real extraído de la captura de IG) -->
-            <a href="https://drive.google.com/file/d/1A4ISGP4mH-0ii2i2ULDCd0xssvrpwwHm/view?usp=sharing" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               onclick="playChime(523.25)"
-               class="spiritual-card featured-card block w-full p-4 rounded-2xl relative overflow-hidden group opacity-0 animate-fade-in-up delay-200">
-                
-                <!-- Destello decorativo -->
-                <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-mysticGold/15 blur-xl group-hover:bg-terracotta/25 transition-colors"></div>
-                
-                <div class="flex items-center gap-4 relative z-10">
-                    <!-- Icono en círculo -->
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-terracotta to-mysticGold text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
-                        <i class="ph-fill ph-sparkle text-2xl"></i>
-                    </div>
-                    
-                    <!-- Textos -->
-                    <div class="flex-1 text-left">
-                        <div class="flex items-center gap-2 mb-0.5">
-                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-terracotta/15 text-terracottaDark">
-                                Regalo para ti
-                            </span>
-                        </div>
-                        <h2 class="font-serif text-xl font-bold text-inkBrown leading-tight group-hover:text-terracottaDark transition-colors">
-                            Guía Gratis 5×5 para tu descanso
-                        </h2>
-                        <p class="text-xs text-inkMuted mt-0.5">
-                            Descarga tu ritual nocturno de calma y reconexión
-                        </p>
-                    </div>
-
-                    <!-- Flecha -->
-                    <div class="w-8 h-8 rounded-full bg-white/70 flex items-center justify-center text-terracottaDark group-hover:translate-x-1 transition-transform">
-                        <i class="ph ph-download-simple text-lg"></i>
-                    </div>
-                </div>
-            </a>
-
-            <!-- 2. INSTAGRAM (@ehmetanoia) -->
+            <!-- 1. INSTAGRAM (@ehmetanoia) -->
             <a href="https://www.instagram.com/ehmetanoia/" 
                target="_blank" 
                rel="noopener noreferrer"
                onclick="playChime(587.33)"
-               class="spiritual-card block w-full p-3.5 rounded-2xl group opacity-0 animate-fade-in-up delay-300">
+               class="spiritual-card block w-full p-3.5 rounded-2xl group opacity-0 animate-fade-in-up delay-200">
                 <div class="flex items-center gap-4">
                     <div class="w-11 h-11 rounded-xl bg-plumDust/15 border border-plumDust/25 text-plumDust flex items-center justify-center shrink-0 group-hover:bg-plumDust group-hover:text-white transition-colors">
                         <i class="ph ph-instagram-logo text-2xl"></i>
@@ -302,12 +264,12 @@
                 </div>
             </a>
 
-            <!-- 3. TIKTOK (@ehmetanoia) -->
+            <!-- 2. TIKTOK (@ehmetanoia) -->
             <a href="https://www.tiktok.com/@ehmetanoia" 
                target="_blank" 
                rel="noopener noreferrer"
                onclick="playChime(659.25)"
-               class="spiritual-card block w-full p-3.5 rounded-2xl group opacity-0 animate-fade-in-up delay-400">
+               class="spiritual-card block w-full p-3.5 rounded-2xl group opacity-0 animate-fade-in-up delay-300">
                 <div class="flex items-center gap-4">
                     <div class="w-11 h-11 rounded-xl bg-sage/15 border border-sage/25 text-sageDark flex items-center justify-center shrink-0 group-hover:bg-sageDark group-hover:text-white transition-colors">
                         <i class="ph ph-tiktok-logo text-2xl"></i>
@@ -324,9 +286,9 @@
                 </div>
             </a>
 
-            <!-- 4. CATÁLOGO / SESIONES: Aceites, Cuarzos & Oráculos -->
+            <!-- 3. CATÁLOGO / SESIONES: Aceites, Cuarzos & Oráculos -->
             <button onclick="openModal('catalogo')" 
-                    class="spiritual-card w-full p-3.5 rounded-2xl group text-left cursor-pointer opacity-0 animate-fade-in-up delay-500">
+                    class="spiritual-card w-full p-3.5 rounded-2xl group text-left cursor-pointer opacity-0 animate-fade-in-up delay-400">
                 <div class="flex items-center gap-4">
                     <div class="w-11 h-11 rounded-xl bg-mysticGold/15 border border-mysticGold/30 text-mysticGold flex items-center justify-center shrink-0 group-hover:bg-mysticGold group-hover:text-white transition-colors">
                         <i class="ph ph-crystal-ball text-2xl"></i>
@@ -343,9 +305,9 @@
                 </div>
             </button>
 
-            <!-- 5. INTERACTIVO ESPIRITUAL: Mensaje del Oráculo del Día -->
+            <!-- 4. INTERACTIVO ESPIRITUAL: Mensaje del Oráculo del Día -->
             <button onclick="drawOracleCard()" 
-                    class="spiritual-card w-full p-3.5 rounded-2xl group text-left cursor-pointer opacity-0 animate-fade-in-up delay-600">
+                    class="spiritual-card w-full p-3.5 rounded-2xl group text-left cursor-pointer opacity-0 animate-fade-in-up delay-500">
                 <div class="flex items-center gap-4">
                     <div class="w-11 h-11 rounded-xl bg-terracotta/15 border border-terracotta/25 text-terracottaDark flex items-center justify-center shrink-0 group-hover:bg-terracotta group-hover:text-white transition-colors">
                         <i class="ph ph-sun-horizon text-2xl"></i>
@@ -609,7 +571,7 @@
             if (navigator.share) {
                 navigator.share({
                     title: 'Metanoia | @ehmetanoia',
-                    text: 'Ritual • Energía • Introspección. Descarga tu guía gratis 5x5 para tu descanso 🌙',
+                    text: 'Ritual • Energía • Introspección. Te acompaño a reconectar contigo 🌙',
                     url: shareUrl
                 }).catch(() => copyFallback(shareUrl));
             } else {
