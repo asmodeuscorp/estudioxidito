@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metanoia | Ritual • Energía • Introspección</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Místico/Editorial) y Plus Jakarta Sans (Limpio/Legible) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons para iconografía espiritual y moderna -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tone.js para un sutil cuenco tibetano / campana armoniosa al interactuar (opcional) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        parchment: '#F9F4EC',
+                        parchmentDark: '#EFE4D2',
+                        terracotta: '#C87D55',
+                        terracottaDark: '#A65E38',
+                        sage: '#6B7F62',
+                        sageDark: '#4D5E46',
+                        mysticGold: '#B8924A',
+                        plumDust: '#8E6C7A',
+                        inkBrown: '#3A2E28',
+                        inkMuted: '#6E5D54'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 40s linear infinite',
+                        'pulse-soft': 'pulseSoft 4s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+                            '50%': { opacity: '0.75', transform: 'scale(1.04)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(18px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura sutil de papel pergamino/acuarela de fondo */
+        body {
+            background-color: #F9F4EC;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(200, 125, 85, 0.14) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(107, 127, 98, 0.14) 0px, transparent 50%),
+                radial-gradient(at 50% 85%, rgba(142, 108, 122, 0.15) 0px, transparent 55%),
+                radial-gradient(at 10% 90%, rgba(184, 146, 74, 0.12) 0px, transparent 45%);
+            color: #3A2E28;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism cálido estilo acuarela */
+        .spiritual-card {
+            background: rgba(255, 252, 247, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(184, 146, 74, 0.28);
+            box-shadow: 0 8px 24px -6px rgba(58, 46, 40, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .spiritual-card:hover {
+            transform: translateY(-3px) scale(1.01);
+            background: rgba(255, 253, 250, 0.92);
+            border-color: rgba(200, 125, 85, 0.55);
+            box-shadow: 0 14px 30px -8px rgba(200, 125, 85, 0.2), inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .spiritual-card:active {
+            transform: translateY(0px) scale(0.99);
+        }
+
+        /* Tarjeta destacada (Lead Magnet: Guía Gratis 5x5) */
+        .featured-card {
+            background: linear-gradient(135deg, rgba(255, 250, 242, 0.92) 0%, rgba(245, 232, 215, 0.88) 100%);
+            border: 1.5px solid rgba(184, 146, 74, 0.55);
+            box-shadow: 0 12px 32px -6px rgba(184, 146, 74, 0.22);
+        }
+
+        .featured-card:hover {
+            border-color: #C87D55;
+            box-shadow: 0 16px 36px -6px rgba(200, 125, 85, 0.28);
+        }
+
+        /* Anillo dorado místico alrededor del logo */
+        .logo-halo {
+            background: conic-gradient(from 0deg, #C87D55, #B8924A, #6B7F62, #8E6C7A, #C87D55);
+        }
+
+        /* Retardos de animación escalonados */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-600 { animation-delay: 600ms; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between py-8 px-4 sm:px-6 relative selection:bg-terracotta/20 selection:text-inkBrown">
+
+    <!-- Elementos Decorativos Místicos de Fondo (Geometría Sagrada SVG) -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden flex items-center justify-center z-0">
+        <!-- Mandala / Flor de la vida rotando suavemente -->
+        <svg class="w-[620px] h-[620px] sm:w-[820px] sm:h-[820px] text-mysticGold/10 animate-spin-slow" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="95" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 3"/>
+            <circle cx="100" cy="100" r="78" stroke="currentColor" stroke-width="0.4"/>
+            <circle cx="100" cy="100" r="55" stroke="currentColor" stroke-width="0.5" stroke-dasharray="1 2"/>
+            <!-- Pétalos geométricos -->
+            <g stroke="currentColor" stroke-width="0.4">
+                <ellipse cx="100" cy="100" rx="22" ry="75" transform="rotate(0 100 100)"/>
+                <ellipse cx="100" cy="100" rx="22" ry="75" transform="rotate(30 100 100)"/>
+                <ellipse cx="100" cy="100" rx="22" ry="75" transform="rotate(60 100 100)"/>
+                <ellipse cx="100" cy="100" rx="22" ry="75" transform="rotate(90 100 100)"/>
+                <ellipse cx="100" cy="100" rx="22" ry="75" transform="rotate(120 100 100)"/>
+                <ellipse cx="100" cy="100" rx="22" ry="75" transform="rotate(150 100 100)"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Barra Superior Flotante: Botón Compartir y Sonido Zen -->
+    <header class="w-full max-w-md flex items-center justify-between z-20 mb-2 opacity-0 animate-fade-in-up">
+        <button id="soundToggle" onclick="toggleZenSound()" title="Activar sonido armónico" class="spiritual-card px-3.5 py-2 rounded-full flex items-center gap-2 text-xs font-medium text-inkMuted hover:text-inkBrown cursor-pointer">
+            <i id="soundIcon" class="ph ph-speaker-slash text-base text-terracotta"></i>
+            <span id="soundLabel">Armonía: Off</span>
+        </button>
+
+        <button onclick="shareProfile()" title="Compartir enlace" class="spiritual-card p-2.5 rounded-full text-inkMuted hover:text-inkBrown cursor-pointer" aria-label="Compartir perfil">
+            <i class="ph ph-export text-lg text-terracotta"></i>
+        </button>
+    </header>
+
+    <!-- Contenedor Principal Estilo Linktree -->
+    <main class="w-full max-w-md flex flex-col items-center z-10 my-auto">
+
+        <!-- SECCIÓN DE PERFIL Y ESPACIO PARA LOGOTIPO -->
+        <section class="flex flex-col items-center text-center mb-7 opacity-0 animate-fade-in-up delay-100">
+            
+            <!-- Marco Circular con Halo Dorado y Botón para Cargar/Cambiar Logo -->
+            <div class="relative group mb-4 animate-float">
+                <!-- Resplandor detrás del logo -->
+                <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-terracotta/35 via-mysticGold/30 to-sage/35 blur-md animate-pulse-soft"></div>
+                
+                <!-- Borde artístico -->
+                <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 logo-halo shadow-xl">
+                    <div class="w-full h-full rounded-full bg-parchment overflow-hidden flex items-center justify-center relative border-2 border-parchment">
+                        
+                        <!-- 
+                            ===================================================================
+                            ESPACIO PARA TU LOGOTIPO:
+                            Reemplaza el 'src' de la siguiente etiqueta <img> por la ruta de 
+                            tu archivo (ej. "metalogo.jpg" o la URL donde lo subas).
+                            Además, el usuario puede hacer clic encima para previsualizarlo.
+                            ===================================================================
+                        -->
+                        <img 
+                            id="brandLogo" 
+                            src="metalogo.jpg" 
+                            alt="Logotipo Metanoia" 
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('hidden');"
+                        />
+
+                        <!-- Respaldo ilustrado en acuarela/SVG si aún no se vincula metalogo.jpg -->
+                        <div id="logoFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#F6EAD7] to-[#EAD7BE] p-3 text-center">
+                            <svg class="w-12 h-12 text-terracotta mb-1" viewBox="0 0 64 64" fill="none">
+                                <path d="M32 8C32 8 20 22 20 34C20 40.6274 25.3726 46 32 46C38.6274 46 44 40.6274 44 34C44 22 32 8 32 8Z" stroke="currentColor" stroke-width="1.8" fill="rgba(200,125,85,0.15)"/>
+                                <path d="M32 16C32 16 10 26 10 38C10 45 18 50 32 50C46 50 54 45 54 38C54 26 32 16 32 16Z" stroke="#6B7F62" stroke-width="1.5" fill="rgba(107,127,98,0.1)"/>
+                                <circle cx="32" cy="34" r="5" fill="#B8924A"/>
+                            </svg>
+                            <span class="font-serif italic font-bold text-xl text-inkBrown tracking-wide">Metanoia</span>
+                            <span class="text-[9px] uppercase tracking-widest text-inkMuted mt-0.5">Toca para subir logo</span>
+                        </div>
+
+                        <!-- Superposición sutil para permitir probar/subir el logo directamente en el navegador -->
+                        <label for="logoUploader" title="Probar o cambiar imagen del logotipo" class="absolute inset-0 bg-inkBrown/45 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-parchment cursor-pointer">
+                            <i class="ph ph-camera-plus text-2xl mb-1"></i>
+                            <span class="text-[11px] font-medium px-2 leading-tight">Cambiar Logo</span>
+                        </label>
+                        <input type="file" id="logoUploader" accept="image/*" class="hidden" onchange="previewLogo(event)">
+                    </div>
+                </div>
+
+                <!-- Pequeña insignia lunar flotante -->
+                <div class="absolute bottom-1 right-1 w-8 h-8 rounded-full bg-parchment border border-mysticGold/50 shadow-md flex items-center justify-center text-mysticGold" title="Energía & Introspección">
+                    <i class="ph-fill ph-moon-stars text-base"></i>
+                </div>
+            </div>
+
+            <!-- Título y Handle -->
+            <h1 class="font-serif text-4xl sm:text-[42px] font-bold text-inkBrown tracking-tight leading-none mb-1">
+                Metanoia
+            </h1>
+            <p class="text-xs font-medium tracking-[0.2em] uppercase text-terracottaDark mb-3">
+                @ehmetanoia
+            </p>
+
+            <!-- Biografía fusionando Instagram y TikTok -->
+            <p class="font-serif italic text-xl text-inkBrown/90 mb-2">
+                “Te acompaño a reconectar contigo 🌙”
+            </p>
+            
+            <!-- Pilares Espirituales (Pills) -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5 text-xs text-inkMuted font-medium max-w-xs">
+                <span class="px-2.5 py-1 rounded-full bg-sage/15 text-sageDark border border-sage/20">🌿 Ritual</span>
+                <span class="px-2.5 py-1 rounded-full bg-terracotta/15 text-terracottaDark border border-terracotta/20">✨ Energía</span>
+                <span class="px-2.5 py-1 rounded-full bg-plumDust/15 text-inkBrown border border-plumDust/25">🔮 Introspección</span>
+            </div>
+            
+            <p class="text-xs text-inkMuted mt-2.5 tracking-wide">
+                Aceites Esenciales <span class="text-mysticGold mx-1">•</span> Cuarzos <span class="text-mysticGold mx-1">•</span> Oráculos
+            </p>
+        </section>
+
+        <!-- SECCIÓN DE ENLACES PRINCIPALES -->
+        <section class="w-full space-y-3.5">
+
+            <!-- 1. ENLACE DESTACADO: Guía Gratis 5x5 para tu descanso (Link real extraído de la captura de IG) -->
+            <a href="https://drive.google.com/file/d/1A4ISGP4mH-0ii2i2ULDCd0xssvrpwwHm/view?usp=sharing" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               onclick="playChime(523.25)"
+               class="spiritual-card featured-card block w-full p-4 rounded-2xl relative overflow-hidden group opacity-0 animate-fade-in-up delay-200">
+                
+                <!-- Destello decorativo -->
+                <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-mysticGold/15 blur-xl group-hover:bg-terracotta/25 transition-colors"></div>
+                
+                <div class="flex items-center gap-4 relative z-10">
+                    <!-- Icono en círculo -->
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-terracotta to-mysticGold text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                        <i class="ph-fill ph-sparkle text-2xl"></i>
+                    </div>
+                    
+                    <!-- Textos -->
+                    <div class="flex-1 text-left">
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-terracotta/15 text-terracottaDark">
+                                Regalo para ti
+                            </span>
+                        </div>
+                        <h2 class="font-serif text-xl font-bold text-inkBrown leading-tight group-hover:text-terracottaDark transition-colors">
+                            Guía Gratis 5×5 para tu descanso
+                        </h2>
+                        <p class="text-xs text-inkMuted mt-0.5">
+                            Descarga tu ritual nocturno de calma y reconexión
+                        </p>
+                    </div>
+
+                    <!-- Flecha -->
+                    <div class="w-8 h-8 rounded-full bg-white/70 flex items-center justify-center text-terracottaDark group-hover:translate-x-1 transition-transform">
+                        <i class="ph ph-download-simple text-lg"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 2. INSTAGRAM (@ehmetanoia) -->
+            <a href="https://www.instagram.com/ehmetanoia/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               onclick="playChime(587.33)"
+               class="spiritual-card block w-full p-3.5 rounded-2xl group opacity-0 animate-fade-in-up delay-300">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-plumDust/15 border border-plumDust/25 text-plumDust flex items-center justify-center shrink-0 group-hover:bg-plumDust group-hover:text-white transition-colors">
+                        <i class="ph ph-instagram-logo text-2xl"></i>
+                    </div>
+                    <div class="flex-1 text-left">
+                        <h3 class="font-semibold text-sm sm:text-base text-inkBrown group-hover:text-terracottaDark transition-colors">
+                            Comunidad en Instagram
+                        </h3>
+                        <p class="text-xs text-inkMuted">
+                            @ehmetanoia • Reflexiones, rituales y mensajes diarios
+                        </p>
+                    </div>
+                    <i class="ph ph-arrow-up-right text-lg text-inkMuted group-hover:text-terracottaDark group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </div>
+            </a>
+
+            <!-- 3. TIKTOK (@ehmetanoia) -->
+            <a href="https://www.tiktok.com/@ehmetanoia" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               onclick="playChime(659.25)"
+               class="spiritual-card block w-full p-3.5 rounded-2xl group opacity-0 animate-fade-in-up delay-400">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-sage/15 border border-sage/25 text-sageDark flex items-center justify-center shrink-0 group-hover:bg-sageDark group-hover:text-white transition-colors">
+                        <i class="ph ph-tiktok-logo text-2xl"></i>
+                    </div>
+                    <div class="flex-1 text-left">
+                        <h3 class="font-semibold text-sm sm:text-base text-inkBrown group-hover:text-sageDark transition-colors">
+                            Videos & Rituales en TikTok
+                        </h3>
+                        <p class="text-xs text-inkMuted">
+                            @ehmetanoia • Guías rápidas de cuarzos, aceites y energía
+                        </p>
+                    </div>
+                    <i class="ph ph-arrow-up-right text-lg text-inkMuted group-hover:text-sageDark group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </div>
+            </a>
+
+            <!-- 4. CATÁLOGO / SESIONES: Aceites, Cuarzos & Oráculos -->
+            <button onclick="openModal('catalogo')" 
+                    class="spiritual-card w-full p-3.5 rounded-2xl group text-left cursor-pointer opacity-0 animate-fade-in-up delay-500">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-mysticGold/15 border border-mysticGold/30 text-mysticGold flex items-center justify-center shrink-0 group-hover:bg-mysticGold group-hover:text-white transition-colors">
+                        <i class="ph ph-crystal-ball text-2xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-sm sm:text-base text-inkBrown group-hover:text-mysticGold transition-colors">
+                            Aceites, Cuarzos & Lecturas de Oráculo
+                        </h3>
+                        <p class="text-xs text-inkMuted">
+                            Explora herramientas holísticas y agenda tu espacio
+                        </p>
+                    </div>
+                    <i class="ph ph-caret-right text-lg text-inkMuted group-hover:text-mysticGold group-hover:translate-x-1 transition-transform"></i>
+                </div>
+            </button>
+
+            <!-- 5. INTERACTIVO ESPIRITUAL: Mensaje del Oráculo del Día -->
+            <button onclick="drawOracleCard()" 
+                    class="spiritual-card w-full p-3.5 rounded-2xl group text-left cursor-pointer opacity-0 animate-fade-in-up delay-600">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-terracotta/15 border border-terracotta/25 text-terracottaDark flex items-center justify-center shrink-0 group-hover:bg-terracotta group-hover:text-white transition-colors">
+                        <i class="ph ph-sun-horizon text-2xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-sm sm:text-base text-inkBrown group-hover:text-terracottaDark transition-colors">
+                            Mensaje Intuitivo del Día
+                        </h3>
+                        <p class="text-xs text-inkMuted">
+                            Toca aquí para recibir una afirmación y consejo energético
+                        </p>
+                    </div>
+                    <span class="text-xs font-serif italic text-terracottaDark bg-terracotta/10 px-2.5 py-1 rounded-full">
+                        Abrir ✨
+                    </span>
+                </div>
+            </button>
+
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="mt-10 text-center z-10 opacity-0 animate-fade-in-up delay-600">
+        <!-- Separador ornamental -->
+        <div class="flex items-center justify-center gap-3 text-mysticGold/60 mb-3">
+            <span class="h-px w-10 bg-mysticGold/30"></span>
+            <i class="ph-fill ph-flower-lotus text-lg"></i>
+            <span class="h-px w-10 bg-mysticGold/30"></span>
+        </div>
+        <p class="font-serif italic text-base text-inkMuted">
+            Metanoia — Transformación interior & calma
+        </p>
+        <p class="text-[11px] text-inkMuted/70 mt-1">
+            © 2026 @ehmetanoia • Todos los derechos reservados
+        </p>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL ESPIRITUAL (Para Oráculo del Día y Catálogo / Contacto)         -->
+    <!-- ===================================================================== -->
+    <div id="spiritualModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inkBrown/40 backdrop-blur-sm transition-opacity">
+        <div class="bg-parchment border border-mysticGold/40 rounded-3xl max-w-sm w-full p-6 shadow-2xl relative text-center transform transition-all scale-95 opacity-0" id="modalBox">
+            
+            <!-- Botón Cerrar -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-parchmentDark/70 text-inkMuted hover:text-inkBrown flex items-center justify-center cursor-pointer">
+                <i class="ph ph-x text-lg"></i>
+            </button>
+
+            <!-- Contenido dinámico del Modal -->
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST (Al copiar enlace) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-inkBrown text-parchment px-4 py-2.5 rounded-full text-xs font-medium shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+        <i class="ph-fill ph-check-circle text-mysticGold text-base"></i>
+        <span id="toastText">Enlace de Metanoia copiado</span>
+    </div>
+
+    <!-- SCRIPTS DE INTERACTIVIDAD Y SONIDO -->
+    <script>
+        // Estado del sonido armónico (Tone.js)
+        let soundEnabled = false;
+        let synth = null;
+
+        function initAudio() {
+            if (!synth) {
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "sine" },
+                    envelope: {
+                        attack: 0.08,
+                        decay: 1.2,
+                        sustain: 0.1,
+                        release: 2.5
+                    },
+                    volume: -14
+                }).toDestination();
+            }
+        }
+
+        async function toggleZenSound() {
+            await Tone.start();
+            initAudio();
+            soundEnabled = !soundEnabled;
+            
+            const icon = document.getElementById('soundIcon');
+            const label = document.getElementById('soundLabel');
+            
+            if (soundEnabled) {
+                icon.className = 'ph-fill ph-speaker-high text-base text-sageDark';
+                label.textContent = 'Armonía: On';
+                playChime(432); // Frecuencia armónica
+            } else {
+                icon.className = 'ph ph-speaker-slash text-base text-terracotta';
+                label.textContent = 'Armonía: Off';
+            }
+        }
+
+        function playChime(freq = 528) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                synth.triggerAttackRelease(freq, "2n");
+            } catch (e) {
+                console.log("Audio esperando interacción");
+            }
+        }
+
+        // Función para previsualizar/cargar el logotipo directamente desde el dispositivo
+        function previewLogo(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('brandLogo');
+                    const fallback = document.getElementById('logoFallback');
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    fallback.classList.add('hidden');
+                    showToast('Logotipo actualizado en vista previa ✨');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Cartas del Oráculo de Metanoia
+        const oracleCards = [
+            {
+                title: "El Descanso Sagrado",
+                element: "Elemento Tierra • Cuarzo Amatista",
+                message: "No tienes que resolverlo todo hoy. Permite que tu mente se aquiete como el agua al anochecer; en la pausa florece tu claridad.",
+                ritual: "Ritual sugerido: 3 respiraciones profundas con esencia de lavanda antes de dormir."
+            },
+            {
+                title: "Intuición en Calma",
+                element: "Elemento Agua • Piedra Luna",
+                message: "Las respuestas que buscas afuera ya susurran en tu interior. Baja el ruido del mundo y escucha lo que tu cuerpo siente.",
+                ritual: "Ritual sugerido: Escribe 3 líneas en tu diario sin juzgar lo que surja."
+            },
+            {
+                title: "Renacer Interior (Metanoia)",
+                element: "Elemento Fuego • Cuarzo Citrino",
+                message: "Estás atravesando una transformación sutil pero profunda. Honra tus procesos y confía en el ritmo natural de tu florecimiento.",
+                ritual: "Ritual sugerido: Enciende una vela blanca y agradece un aprendizaje reciente."
+            },
+            {
+                title: "Protección y Arraigo",
+                element: "Elemento Bosque • Turmalina Negra",
+                message: "Tu energía es sagrada. Aprende a decir 'no' desde el amor propio para resguardar tu paz y tu equilibrio emocional.",
+                ritual: "Ritual sugerido: Camina descalzo unos minutos o visualiza raíces doradas bajo tus pies."
+            }
+        ];
+
+        function drawOracleCard() {
+            playChime(659.25);
+            const card = oracleCards[Math.floor(Math.random() * oracleCards.length)];
+            const html = `
+                <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gradient-to-tr from-terracotta/20 to-mysticGold/30 border border-mysticGold/40 flex items-center justify-center text-terracottaDark">
+                    <i class="ph-fill ph-sparkle text-3xl"></i>
+                </div>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-sageDark font-semibold block mb-1">
+                    ${card.element}
+                </span>
+                <h3 class="font-serif text-2xl font-bold text-inkBrown mb-3">
+                    ${card.title}
+                </h3>
+                <p class="text-sm text-inkBrown/90 leading-relaxed mb-4 font-sans">
+                    “${card.message}”
+                </p>
+                <div class="p-3 rounded-2xl bg-parchmentDark/60 border border-mysticGold/20 text-xs text-inkMuted mb-5">
+                    🌿 ${card.ritual}
+                </div>
+                <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-terracotta text-white text-sm font-medium hover:bg-terracottaDark transition-colors cursor-pointer">
+                    Recibir mensaje con gratitud
+                </button>
+            `;
+            showModal(html);
+        }
+
+        function openModal(type) {
+            playChime(587.33);
+            if (type === 'catalogo') {
+                const html = `
+                    <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-sage/15 border border-sage/30 flex items-center justify-center text-sageDark">
+                        <i class="ph-fill ph-crystal-ball text-3xl"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-inkBrown mb-1">
+                        Herramientas & Sesiones
+                    </h3>
+                    <p class="text-xs text-inkMuted mb-4">
+                        Conecta directamente por mensaje directo para conocer disponibilidad y envíos.
+                    </p>
+                    <div class="space-y-2.5 text-left mb-5">
+                        <div class="p-3 rounded-xl bg-white/70 border border-mysticGold/25 flex items-center gap-3">
+                            <span class="text-lg">💧</span>
+                            <div>
+                                <p class="text-xs font-semibold text-inkBrown">Aceites Esenciales & Roll-ons</p>
+                                <p class="text-[11px] text-inkMuted">Mezclas intencionadas para descanso y calma</p>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-white/70 border border-mysticGold/25 flex items-center gap-3">
+                            <span class="text-lg">💎</span>
+                            <div>
+                                <p class="text-xs font-semibold text-inkBrown">Cuarzos Seleccionados</p>
+                                <p class="text-[11px] text-inkMuted">Cristales armonizados para tus altares y espacios</p>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-white/70 border border-mysticGold/25 flex items-center gap-3">
+                            <span class="text-lg">🃏</span>
+                            <div>
+                                <p class="text-xs font-semibold text-inkBrown">Lecturas de Oráculo</p>
+                                <p class="text-[11px] text-inkMuted">Sesiones de introspección y guía energética</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://www.instagram.com/ehmetanoia/" target="_blank" rel="noopener noreferrer" class="block w-full py-2.5 rounded-xl bg-sageDark text-white text-sm font-medium hover:bg-sage transition-colors">
+                        Escribir por Instagram DM
+                    </a>
+                `;
+                showModal(html);
+            }
+        }
+
+        function showModal(innerHTML) {
+            const modal = document.getElementById('spiritualModal');
+            const box = document.getElementById('modalBox');
+            document.getElementById('modalContent').innerHTML = innerHTML;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                box.classList.remove('scale-95', 'opacity-0');
+                box.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('spiritualModal');
+            const box = document.getElementById('modalBox');
+            
+            box.classList.remove('scale-100', 'opacity-100');
+            box.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('spiritualModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Compartir perfil o copiar URL usando execCommand (compatible con iFrames)
+        function shareProfile() {
+            playChime(783.99);
+            const shareUrl = window.location.href;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Metanoia | @ehmetanoia',
+                    text: 'Ritual • Energía • Introspección. Descarga tu guía gratis 5x5 para tu descanso 🌙',
+                    url: shareUrl
+                }).catch(() => copyFallback(shareUrl));
+            } else {
+                copyFallback(shareUrl);
+            }
+        }
+
+        function copyFallback(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Enlace de Metanoia copiado al portapapeles');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
