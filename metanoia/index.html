@@ -122,6 +122,7 @@
         .delay-400 { animation-delay: 400ms; }
         .delay-500 { animation-delay: 500ms; }
         .delay-600 { animation-delay: 600ms; }
+        .delay-700 { animation-delay: 700ms; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-between py-8 px-4 sm:px-6 relative selection:bg-terracotta/20 selection:text-inkBrown">
@@ -286,9 +287,33 @@
                 </div>
             </a>
 
-            <!-- 3. CATÁLOGO / SESIONES: Aceites, Cuarzos & Oráculos -->
+            <!-- 3. CATÁLOGO PDF (catalogometanoia26.pdf) -->
+            <a href="catalogometanoia26.pdf" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               onclick="playChime(698.46)"
+               class="spiritual-card featured-card block w-full p-3.5 rounded-2xl group opacity-0 animate-fade-in-up delay-400">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-terracotta/15 border border-terracotta/30 text-terracottaDark flex items-center justify-center shrink-0 group-hover:bg-terracotta group-hover:text-white transition-colors">
+                        <i class="ph ph-file-pdf text-2xl"></i>
+                    </div>
+                    <div class="flex-1 text-left">
+                        <h3 class="font-semibold text-sm sm:text-base text-inkBrown group-hover:text-terracottaDark transition-colors">
+                            Ver nuestro catálogo PDF
+                        </h3>
+                        <p class="text-xs text-inkMuted">
+                            Colección 2026 • Aceites esenciales, cuarzos y rituales
+                        </p>
+                    </div>
+                    <span class="text-xs font-serif italic text-terracottaDark bg-terracotta/10 px-2.5 py-1 rounded-full shrink-0 flex items-center gap-1">
+                        PDF <i class="ph ph-arrow-up-right text-sm"></i>
+                    </span>
+                </div>
+            </a>
+
+            <!-- 4. CATÁLOGO / SESIONES: Aceites, Cuarzos & Oráculos -->
             <button onclick="openModal('catalogo')" 
-                    class="spiritual-card w-full p-3.5 rounded-2xl group text-left cursor-pointer opacity-0 animate-fade-in-up delay-400">
+                    class="spiritual-card w-full p-3.5 rounded-2xl group text-left cursor-pointer opacity-0 animate-fade-in-up delay-500">
                 <div class="flex items-center gap-4">
                     <div class="w-11 h-11 rounded-xl bg-mysticGold/15 border border-mysticGold/30 text-mysticGold flex items-center justify-center shrink-0 group-hover:bg-mysticGold group-hover:text-white transition-colors">
                         <i class="ph ph-crystal-ball text-2xl"></i>
@@ -305,9 +330,9 @@
                 </div>
             </button>
 
-            <!-- 4. INTERACTIVO ESPIRITUAL: Mensaje del Oráculo del Día -->
+            <!-- 5. INTERACTIVO ESPIRITUAL: Mensaje del Oráculo del Día -->
             <button onclick="drawOracleCard()" 
-                    class="spiritual-card w-full p-3.5 rounded-2xl group text-left cursor-pointer opacity-0 animate-fade-in-up delay-500">
+                    class="spiritual-card w-full p-3.5 rounded-2xl group text-left cursor-pointer opacity-0 animate-fade-in-up delay-600">
                 <div class="flex items-center gap-4">
                     <div class="w-11 h-11 rounded-xl bg-terracotta/15 border border-terracotta/25 text-terracottaDark flex items-center justify-center shrink-0 group-hover:bg-terracotta group-hover:text-white transition-colors">
                         <i class="ph ph-sun-horizon text-2xl"></i>
@@ -330,7 +355,7 @@
     </main>
 
     <!-- PIE DE PÁGINA -->
-    <footer class="mt-10 text-center z-10 opacity-0 animate-fade-in-up delay-600">
+    <footer class="mt-10 text-center z-10 opacity-0 animate-fade-in-up delay-700">
         <!-- Separador ornamental -->
         <div class="flex items-center justify-center gap-3 text-mysticGold/60 mb-3">
             <span class="h-px w-10 bg-mysticGold/30"></span>
